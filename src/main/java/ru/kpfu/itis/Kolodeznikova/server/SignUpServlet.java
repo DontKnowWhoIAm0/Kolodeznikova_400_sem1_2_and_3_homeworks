@@ -14,8 +14,8 @@ public class SignUpServlet extends HttpServlet {
     private static final HashMap<String, String> users = new HashMap<String, String>();
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        resp.sendRedirect("signup.jsp");
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException, ServletException {
+        resp.sendRedirect("signup.ftl");
     }
 
     @Override
@@ -24,17 +24,19 @@ public class SignUpServlet extends HttpServlet {
         String password = req.getParameter("password");
 
         if (login == null || password == null || login.isEmpty() || password.isEmpty()) {
-            resp.sendRedirect("signup.jsp?error=1");
+            req.setAttribute("error", "1");
+            req.getRequestDispatcher("signup.ftl").forward(req, resp);
             return;
         }
 
         if (users.containsKey(login)) {
-            resp.sendRedirect("signup.jsp?error=2");
+            req.setAttribute("error", "2");
+            req.getRequestDispatcher("signup.ftl").forward(req, resp);
             return;
         }
 
         users.put(login, password);
-        resp.sendRedirect("login");
+        resp.sendRedirect("login.ftl");
     }
 
     public static boolean checkLoginAndPassword(String login, String password) {
