@@ -1,5 +1,5 @@
 <html lang="en">
-<#include "base.ftl">
+<#include "WEB-INF/templates/base.ftl">
 <#macro title>Sign Up</#macro>
 
 <#macro content>

@@ -1,0 +1,11 @@
+package ru.kpfu.itis.Kolodeznikova.service;
+
+import ru.kpfu.itis.Kolodeznikova.dto.UserDto;
+
+import java.sql.SQLException;
+import java.util.List;
+
+public interface UserService {
+
+    List<UserDto> getAll() throws SQLException;
+}

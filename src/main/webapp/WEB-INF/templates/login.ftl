@@ -1,4 +1,5 @@
 <#include "base.ftl">
+
 <#macro title>Log In</#macro>
 
 <#macro content>
